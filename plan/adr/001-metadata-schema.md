@@ -52,3 +52,40 @@ Every ingested document carries these fields:
 ## Follow-ups
 - Save the URLs from `src/noura/convert_to_markdown.py` into the manifest, and settle the conversion before Week 2 and before any hashes are computed.
 - Choose the canonical document for each overlapping topic in Week 2 and set `superseded_by` accordingly.
+
+## Amendment (2026-11-30)
+
+These changes came out of building the first manifest entries. Where this section disagrees with the text above, this section wins.
+
+**1. `last_reviewed_date` is now `source_date`.**
+The old name promised more than we can deliver. Most sources print only a "revised" or "published" date, not a review date. `source_date` means the newest date the source states about itself: reviewed if it says so, otherwise updated, otherwise revised or published.
+- A month and year becomes the first of that month (Nov 2023 becomes 2023-11-01). A year alone becomes January 1 (2023 becomes 2023-01-01). Rounding down is the safe direction, because the staleness check will flag a document slightly early, not late.
+- `unknown` is still allowed. The validator warns and the document counts as stale.
+- *Considered:* keeping `last_reviewed_date` and only defining it better. Rejected because the new name is easier to understand and remember, and nothing used the old name yet.
+- `retrieval_date` is unchanged. It says how old our copy is. `source_date` says how old the information is. A document downloaded today can still hold information from 2014.
+
+**2. New optional field: `notes`.**
+Free text for anything a person should know about an entry: which kind of date `source_date` is, that it was rounded, or details about the license. `superseded_by` and `notes` are now the two optional fields.
+
+**3. Front matter and hashes.**
+The decision above stands: front matter is removed from the converted markdown files, and the manifest is the only place metadata lives. The files still have front matter today, so remove it before computing any real hashes. After that, `content_hash` covers the whole converted markdown file. Until then, entries carry a placeholder of 64 zeros.
+- The validator recomputes each hash from the file and warns when it does not match the manifest. The placeholder triggers that warning, so it cannot go unnoticed.
+
+**4. Where the fixed lists live.**
+The lists are defined in `src/noura/manifest.py`, which is the single source of truth. This ADR records the reasons, not the values, so the two cannot drift apart. Adding a value is a deliberate one-line change in that file.
+- `source_org` uses the specific institute, not a parent agency (NIMH and NICHD, not just NIH), so citations show who wrote the document. Starting values: `CDC`, `NICHD`, `NIMH`, `OWH`. A new organization is added only after its license terms have been checked.
+- `topic` matches the five areas of the v1 scope and the eval categories: `recovery`, `mental_health`, `breastfeeding`, `safe_sleep`, `urgent_signs`. "Not covered" and "adversarial" describe questions, not documents, so they are not topics. One primary topic per document.
+- `license_note` takes one of five values:
+  - `us_gov_public_domain`: a US federal government work, free to reuse.
+  - `us_gov_public_domain_with_exceptions`: public domain overall, but the page includes third-party material that is not.
+  - `open_license_with_conditions`: reusable under a stated license with conditions. Record the exact terms in `notes`.
+  - `permission_required`: copyrighted, and written permission is needed first.
+  - `unreviewed`: terms not checked yet. This is the default for any new source.
+- A document marked `permission_required` or `unreviewed` must not be in the retrieval set. The validator fails if it is.
+- Each organization's website terms are checked once, not once per document. The first time we ingest from an organization, someone confirms its policy page for exceptions.
+
+**5. Renamed file.**
+`docs/nimh_perinatal_depression.pdf` was renamed to `nimh_perinatal_depression_pdf.pdf`. Both NIMH files had the same name stem, which would have given them the same `doc_id`. Nothing had cited the old name.
+
+## Revisit also if (added 2026-11-30)
+- The corpus passes about 50 documents, or a second person starts editing the manifest: consider one file per document, or a database. The model and validator would stay the same; only the loader changes.
