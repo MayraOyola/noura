@@ -1,0 +1,42 @@
+[
+  {
+    "doc_id": "nimh_perinatal_depression",
+    "source_org": "NIMH",
+    "url": "https://www.nimh.nih.gov/health/publications/perinatal-depression",
+    "retrieval_date": "2026-11-23",
+    "source_date": "2023-01-01",
+    "license_note": "us_gov_public_domain",
+    "content_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "doc_version": 1,
+    "topic": "mental_health",
+    "language": "en",
+    "notes": "Canonical version. source_date rounded from 'Revised 2023'. License assumed from US government source; confirm against NIMH site terms."
+  },
+  {
+    "doc_id": "nimh_perinatal_depression_pdf",
+    "source_org": "NIMH",
+    "url": "https://www.nimh.nih.gov/sites/default/files/documents/perinatal-depression.pdf",
+    "retrieval_date": "2026-11-23",
+    "source_date": "2023-01-01",
+    "license_note": "us_gov_public_domain",
+    "content_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "doc_version": 1,
+    "topic": "mental_health",
+    "language": "en",
+    "superseded_by": "nimh_perinatal_depression",
+    "notes": "PDF of the same publication (NIH Pub. No. 23-MH-8116); about 82% of its text matches the HTML. source_date rounded from 'Revised 2023'. License assumed from US government source; confirm against NIMH site terms."
+  },
+  {
+    "doc_id": "nichd_safe_sleep_for_your_baby",
+    "source_org": "NICHD",
+    "url": "https://www.nichd.nih.gov/sites/default/files/publications/pubs/Documents/Safe_Sleep_Baby_English.pdf",
+    "retrieval_date": "2026-11-23",
+    "source_date": "2014-08-01",
+    "license_note": "us_gov_public_domain",
+    "content_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "doc_version": 1,
+    "topic": "safe_sleep",
+    "language": "en",
+    "notes": "source_date rounded from 'August 2014' printed in the PDF, so the guidance is old; compare against the newer NICHD safe-sleep web pages. License assumed from US government source; confirm against NICHD site terms."
+  }
+]
