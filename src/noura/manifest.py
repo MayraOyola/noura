@@ -1,14 +1,26 @@
 import datetime
+from pathlib import Path
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, HttpUrl
+from pydantic import BaseModel, ConfigDict, Field, HttpUrl, TypeAdapter
 
 # Fixed lists: a value outside these is rejected.
 Language = Literal["en"]
-SourceOrg = Literal["NIMH", "CDC", "NICHD", "OWH"]
-Topic = Literal[
-    "mental_health", "recovery", "breastfeeding", "safe_sleep", "urgent_signs"
+SourceOrg = Literal[
+    "NIMH",
+    "CDC",
+    "NICHD",
+    "OWH",
 ]
+
+Topic = Literal[
+    "mental_health",
+    "recovery",
+    "breastfeeding",
+    "safe_sleep",
+    "urgent_signs",
+]
+
 LicenseNote = Literal[
     "us_gov_public_domain",
     "us_gov_public_domain_with_exceptions",
@@ -21,14 +33,12 @@ LicenseNote = Literal[
 class ManifestEntry(BaseModel):
     """One document's metadata, as described in ADR 001."""
 
-    # A field name that is not listed below is an error, not silently ignored.
     model_config = ConfigDict(extra="forbid")
 
     doc_id: str
     source_org: SourceOrg
     url: HttpUrl
     retrieval_date: datetime.date
-    # A real date, or the text "unknown" when the source gives no date.
     source_date: datetime.date | Literal["unknown"]
     license_note: LicenseNote
     content_hash: str = Field(
@@ -37,6 +47,13 @@ class ManifestEntry(BaseModel):
     doc_version: int = Field(ge=1, description="Version number of the document")
     topic: Topic
     language: Language
-    # Optional fields: they may be left out of the manifest.
     superseded_by: str | None = None
     notes: str | None = None
+
+
+MANIFEST_PATH = Path(__file__).resolve().parents[2] / "docs" / "manifest.json"
+
+
+def load_manifest(path: Path = MANIFEST_PATH) -> list[ManifestEntry]:
+    """Read the manifest file and check every entry against the model."""
+    return TypeAdapter(list[ManifestEntry]).validate_json(path.read_text())
